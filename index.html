@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create account | Just Eat</title>
+  <link rel="preload" href="assets/fonts/JETSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/JETSans-Bold.woff2" as="font" type="font/woff2" crossorigin>
+
+  <style>
+    /* ---------- Fonts ---------- */
+    @font-face { font-family: "JET Sans"; font-weight: 400; font-display: swap;
+      src: url("assets/fonts/JETSans-Regular.woff2") format("woff2"); }
+    @font-face { font-family: "JET Sans"; font-weight: 700; font-display: swap;
+      src: url("assets/fonts/JETSans-Bold.woff2") format("woff2"); }
+    @font-face { font-family: "JET Sans"; font-weight: 800; font-display: swap;
+      src: url("assets/fonts/JETSans-ExtraBold.woff2") format("woff2"); }
+
+    /* ---------- Design tokens ---------- */
+    :root {
+      --color-text: #242e30;
+      --color-brand: #ff8000;
+      --color-action: #ff5c00;
+      --color-action-hover: #e65300;
+      --color-surface: #f4f3f1;
+      --color-border: #8c9395;
+      --color-error: #c4290c;
+      --color-footer: #242424;
+      --radius-field: 12px;
+      --radius-pill: 24px;
+      --font: "JET Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    /* ---------- Base ---------- */
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: var(--font);
+      font-size: 1rem;
+      color: var(--color-text);
+      background: #fff;
+    }
+    a { color: inherit; }
+    .visually-hidden {
+      position: absolute; width: 1px; height: 1px; overflow: hidden;
+      clip: rect(0 0 0 0); white-space: nowrap;
+    }
+    :focus-visible { outline: 3px solid #1a73e8; outline-offset: 2px; }
+
+    /* ---------- Component: site header ---------- */
+    .site-header { padding: 1rem; text-align: center; border-bottom: 1px solid #e5e5e5; }
+    .site-header img { display: inline-block; height: 32px; width: auto; }
+
+    /* ---------- Component: split layout ---------- */
+    .split { flex: 1; display: flex; flex-direction: column; }
+    .split__content { padding: 1.25rem 1.5rem 2rem; }
+    .split__media { display: none; }
+
+    /* ---------- Component: heading / helper text ---------- */
+    .title { margin: 0 0 .5rem; font-size: 1.5rem; font-weight: 800; text-align: center; }
+    .lead { margin: 0 0 1rem; text-align: center; }
+    .illustration { display: block; margin: 0 auto .5rem; width: 121px; height: auto; }
+
+    /* ---------- Component: form field ---------- */
+    .form { max-width: 28rem; margin: 0 auto; }
+    .field { margin-bottom: 1rem; }
+    .field__head { display: flex; justify-content: space-between; align-items: baseline; font-size: .875rem; }
+    .field__label { font-weight: 700; }
+    .field__counter { font-size: .8125rem; }
+    .field__control { position: relative; }
+    .field__input {
+      width: 100%; height: 48px; padding: 0 1rem;
+      font: inherit; color: inherit; background: #fff;
+      border: 1px solid var(--color-border); border-radius: var(--radius-field);
+    }
+    .field__input--has-action { padding-right: 3rem; }
+    .field__toggle {
+      position: absolute; top: 0; right: 0; width: 48px; height: 48px;
+      display: grid; place-items: center; padding: 0;
+      background: none; border: 0; cursor: pointer; border-radius: var(--radius-field);
+    }
+    .field__toggle img { width: 24px; height: 24px; }
+    .field__toggle[aria-pressed="true"] img { opacity: .55; }
+    .field__error { margin: .25rem 0 0; font-size: .8125rem; color: var(--color-error); }
+    .field__error:empty { display: none; }
+    .field--invalid .field__input { border-color: var(--color-error); box-shadow: 0 0 0 1px var(--color-error); }
+
+    /* ---------- Component: button ---------- */
+    .button {
+      display: block; width: 100%; height: 48px; padding: 0 1.5rem;
+      font: inherit; font-weight: 700; font-size: 1.125rem; color: #fff;
+      background: var(--color-action); border: 0; border-radius: var(--radius-pill);
+      cursor: pointer;
+    }
+    .button:hover { background: var(--color-action-hover); }
+
+    /* ---------- Component: legal text ---------- */
+    .legal { margin: 1.5rem 0 0; padding-top: 1.5rem; border-top: 1px solid #e5e5e5;
+      font-size: .75rem; line-height: 1.35; text-align: center; }
+
+    /* ---------- Component: site footer ---------- */
+    .site-footer { padding: 2rem 1rem; background: var(--color-footer); color: #fff;
+      font-size: .875rem; text-align: center; }
+    .site-footer ul { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem 2rem;
+      margin: 0 0 1.5rem; padding: 0; list-style: none; }
+    .site-footer a { text-decoration: none; }
+    .site-footer a:hover { text-decoration: underline; }
+    .site-footer p { margin: 0; }
+
+    /* ---------- Wide viewport ---------- */
+    @media (min-width: 48em) {
+      .site-header { padding: 1rem; text-align: left; border-bottom: 0; }
+      .site-header img { height: 38px; }
+
+      .split { flex-direction: row; }
+      .split__content {
+        flex: 0 0 50%; padding: 4rem 2rem 2rem; background: var(--color-surface);
+        display: flex; justify-content: center;
+      }
+      .split__content > div { width: 100%; max-width: 27rem; }
+      .split__media {
+        display: block; flex: 1; position: relative; margin-left: -12%;
+        background: var(--color-brand) url("assets/food.png") center / 90% auto no-repeat;
+        /* diagonal left edge */
+        clip-path: polygon(12% 0, 100% 0, 100% 100%, 0 100%);
+      }
+      .split__media--fallback { min-height: 20rem; }
+
+      .title, .lead { text-align: left; }
+      .title { font-size: 1.5rem; margin-bottom: 1.5rem; }
+      .lead { margin-bottom: 1.5rem; }
+      .illustration { display: none; }
+      .form { max-width: none; }
+      .button { width: auto; margin-left: auto; }
+      .legal { margin-top: 1.25rem; padding-top: 0; border-top: 0; text-align: left; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="/"><img src="assets/je-logo.svg" alt="Just Eat" width="156" height="38"></a>
+  </header>
+
+  <main class="split">
+    <div class="split__content">
+      <div>
+        <h1 class="title">Create account</h1>
+        <img class="illustration" src="assets/image-narrow.png" alt="" width="121" height="116">
+        <p class="lead">Already have an account? <a href="#signin">Sign in</a></p>
+
+        <form class="form" id="create-account" novalidate>
+          <div class="field">
+            <div class="field__head"><label class="field__label" for="name">Name</label></div>
+            <div class="field__control">
+              <input class="field__input" id="name" name="name" type="text" autocomplete="name"
+                     required aria-describedby="name-error" placeholder="John">
+            </div>
+            <p class="field__error" id="name-error" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <div class="field__head"><label class="field__label" for="email">Email</label></div>
+            <div class="field__control">
+              <input class="field__input" id="email" name="email" type="email" autocomplete="email"
+                     required aria-describedby="email-error" placeholder="john.doe@email.com">
+            </div>
+            <p class="field__error" id="email-error" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <div class="field__head">
+              <label class="field__label" for="password">Password</label>
+              <span class="field__counter" id="password-counter" aria-hidden="true">0/24</span>
+            </div>
+            <div class="field__control">
+              <input class="field__input field__input--has-action" id="password" name="password"
+                     type="password" autocomplete="new-password" required minlength="8" maxlength="24"
+                     aria-describedby="password-hint password-error">
+              <button class="field__toggle" type="button" id="password-toggle"
+                      aria-controls="password" aria-pressed="false" aria-label="Show password">
+                <img src="assets/EyeOn.svg" alt="">
+              </button>
+            </div>
+            <span class="visually-hidden" id="password-hint">8 to 24 characters.</span>
+            <p class="field__error" id="password-error" aria-live="polite"></p>
+          </div>
+
+          <button class="button" type="submit">Create account</button>
+        </form>
+
+        <p class="legal">
+          By creating an account you agree to our <a href="#terms">Terms and Conditions</a>
+          and to our <a href="#points">Points Collection Terms and Conditions</a>.
+          Please read our <a href="#privacy">Privacy Statement and Cookie Policy</a>.
+        </p>
+      </div>
+    </div>
+    <div class="split__media" role="presentation"></div>
+  </main>
+
+  <footer class="site-footer">
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="#">Recommend a restaurant</a></li>
+        <li><a href="#">Signup a restaurant</a></li>
+        <li><a href="#">Jobs</a></li>
+        <li><a href="#">Terms of use</a></li>
+        <li><a href="#">Privacy statement</a></li>
+        <li><a href="#">Colophon</a></li>
+        <li><a href="#">Cookie statement</a></li>
+        <li><a href="#">Bug bounty</a></li>
+        <li><a href="#">News</a></li>
+      </ul>
+    </nav>
+    <p>&copy; 2025 Takeaway.com</p>
+  </footer>
+
+  <script>
+    /*
+     * Notes (see README questions):
+     * - i18n: move strings to per-locale JSON/message files keyed by id, set <html lang>,
+     *   and use Intl for formatting. All copy below is in MESSAGES for that reason.
+     * - Accessibility: real <label>s, aria-live error regions, aria-pressed toggle,
+     *   focus moves to the first invalid field on submit.
+     */
+    (function () {
+      var MESSAGES = {
+        nameRequired: "Enter your name.",
+        emailRequired: "Enter your email address.",
+        emailInvalid: "Enter a valid email address.",
+        passwordRequired: "Enter a password.",
+        passwordShort: "Password must be at least 8 characters.",
+        showPassword: "Show password",
+        hidePassword: "Hide password"
+      };
+
+      var form = document.getElementById("create-account");
+      var name = document.getElementById("name");
+      var email = document.getElementById("email");
+      var password = document.getElementById("password");
+      var counter = document.getElementById("password-counter");
+      var toggle = document.getElementById("password-toggle");
+      var max = password.maxLength;
+
+      function setError(input, message) {
+        var field = input.closest(".field");
+        field.querySelector(".field__error").textContent = message;
+        field.classList.toggle("field--invalid", !!message);
+        if (message) { input.setAttribute("aria-invalid", "true"); }
+        else { input.removeAttribute("aria-invalid"); }
+        return !message;
+      }
+
+      var validators = {
+        name: function () {
+          return setError(name, name.value.trim() ? "" : MESSAGES.nameRequired);
+        },
+        email: function () {
+          var v = email.value.trim();
+          var msg = !v ? MESSAGES.emailRequired
+            : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? MESSAGES.emailInvalid : "";
+          return setError(email, msg);
+        },
+        password: function () {
+          var v = password.value;
+          var msg = !v ? MESSAGES.passwordRequired
+            : v.length < 8 ? MESSAGES.passwordShort : "";
+          return setError(password, msg);
+        }
+      };
+
+      // Validate on blur, then live once a field has been touched.
+      [name, email, password].forEach(function (input) {
+        input.addEventListener("blur", validators[input.id]);
+        input.addEventListener("input", function () {
+          if (input.closest(".field--invalid")) { validators[input.id](); }
+        });
+      });
+
+      // Character counter
+      password.addEventListener("input", function () {
+        counter.textContent = password.value.length + "/" + max;
+      });
+
+      // Show / hide password
+      toggle.addEventListener("click", function () {
+        var show = password.type === "password";
+        password.type = show ? "text" : "password";
+        toggle.setAttribute("aria-pressed", String(show));
+        toggle.setAttribute("aria-label", show ? MESSAGES.hidePassword : MESSAGES.showPassword);
+      });
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var results = [validators.name(), validators.email(), validators.password()];
+        var inputs = [name, email, password];
+        var firstInvalid = results.indexOf(false);
+        if (firstInvalid !== -1) { inputs[firstInvalid].focus(); return; }
+        // Valid: a real implementation would POST to the API here.
+        alert("Account form is valid.");
+      });
+    })();
+  </script>
+</body>
+</html>
