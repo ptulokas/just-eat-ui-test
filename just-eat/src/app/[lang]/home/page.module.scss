@@ -1,0 +1,34 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.main {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  padding: 2rem 1.5rem;
+  background: $color-surface;
+
+  @include from-md {
+    padding: 4rem 2rem;
+  }
+}
+
+.inner {
+  width: 100%;
+  max-width: 27rem;
+}
+
+.title {
+  margin: 0 0 0.75rem;
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.body {
+  margin: 0 0 1.5rem;
+}
+
+.link {
+  color: $color-text;
+  font-weight: 700;
+}

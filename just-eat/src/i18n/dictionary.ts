@@ -3,6 +3,12 @@ import type { FieldErrorKey, FormErrorKey } from '../features/create-account/typ
 export type Dictionary = {
   meta: { title: string; description: string };
   brand: { logoLabel: string };
+  home: {
+    meta: { title: string; description: string };
+    heading: string;
+    body: string;
+    backLink: string;
+  };
   page: { heading: string; signInPrompt: string; signInLink: string };
   fields: {
     name: { label: string; placeholder: string };

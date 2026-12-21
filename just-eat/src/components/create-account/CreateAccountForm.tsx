@@ -1,6 +1,7 @@
 'use client';
 
-import { useActionState, useRef, useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { useActionState, useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { createAccountAction } from '../../app/[lang]/create-account/actions';
 import {
@@ -39,6 +40,14 @@ export function CreateAccountForm({ locale, copy }: CreateAccountFormProps) {
   const [errors, setErrors] = useState<FieldErrors>({});
   const [toggle, setToggle] = useState({ visible: false });
   const [result, formAction, isPending] = useActionState(createAccountAction, null);
+
+  const router = useRouter();
+
+  useEffect(() => {
+    if (result?.success) {
+      router.replace(`/${locale}/home`);
+    }
+  }, [result, locale, router]);
 
   const nameRef = useRef<HTMLInputElement>(null);
   const emailRef = useRef<HTMLInputElement>(null);

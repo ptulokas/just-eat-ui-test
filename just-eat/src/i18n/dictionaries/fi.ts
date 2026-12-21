@@ -6,6 +6,15 @@ export const fi: Dictionary = {
     description: 'Luo Just Eat -tili ja tilaa ruokaa suosikkiravintoloistasi.',
   },
   brand: { logoLabel: 'Just Eat' },
+  home: {
+    meta: {
+      title: 'Tervetuloa | Just Eat',
+      description: 'Just Eat -tilisi on valmis.',
+    },
+    heading: 'Tervetuloa Just Eatiin',
+    body: 'Tilisi on luotu. Tämä on väliaikainen etusivu.',
+    backLink: 'Takaisin tilin luontiin',
+  },
   page: {
     heading: 'Luo tili',
     signInPrompt: 'Onko sinulla jo tili?',

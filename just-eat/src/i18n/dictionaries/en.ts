@@ -6,6 +6,15 @@ export const en: Dictionary = {
     description: 'Create a Just Eat account to order food from your favourite local restaurants.',
   },
   brand: { logoLabel: 'Just Eat' },
+  home: {
+    meta: {
+      title: 'Welcome | Just Eat',
+      description: 'Your Just Eat account is ready.',
+    },
+    heading: 'Welcome to Just Eat',
+    body: 'Your account has been created. This is a placeholder home page.',
+    backLink: 'Back to create account',
+  },
   page: {
     heading: 'Create account',
     signInPrompt: 'Already have an account?',
