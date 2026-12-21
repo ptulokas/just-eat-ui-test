@@ -52,3 +52,19 @@ If using this repository, you may amend your README to this file.
 Please submit your code as specified by the recruiter. Usually this will be via Google Drive.
 
 Thanks for your time – we look forward to hearing from you!
+
+## Implemetation
+
+AI Assisted Next.JS application.
+
+Started from the scratch with strict guardrails what AI can use to minimize the chance of malicious 3rd party modules.
+
+Steering the AI to always localise all the human readable strings in the application.
+
+Test
+
+blah blah..
+
+Sonarqube score:
+[![Quality gate status](https://sonarcloud.io/api/project_badges/measure?project=ptulokas_just-eat-ui-test&metric=alert_status&token=8ae5b4f31e5e4a5c279db5bcf7555113c5bd2d85)](https://sonarcloud.io/summary/new_code?id=ptulokas_just-eat-ui-test)
+
