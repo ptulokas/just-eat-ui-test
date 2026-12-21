@@ -1,0 +1,37 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.footer {
+  padding: 2rem 1rem;
+  background: $color-footer;
+  color: #fff;
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem 2rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.link {
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  // The default dark ring is invisible on the dark footer.
+  &:focus-visible {
+    @include focus-ring(#fff);
+  }
+}
+
+.copyright {
+  margin: 0;
+}

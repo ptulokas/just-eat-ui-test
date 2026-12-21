@@ -1,0 +1,27 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.header {
+  padding: 1rem;
+  text-align: center;
+  border-bottom: 1px solid $color-divider;
+
+  @include from-md {
+    text-align: left;
+    border-bottom: 0;
+  }
+}
+
+.link {
+  display: inline-block;
+  line-height: 0;
+}
+
+.logo {
+  height: 32px;
+  width: auto;
+
+  @include from-md {
+    height: 38px;
+  }
+}

@@ -1,0 +1,20 @@
+// Design tokens (from index.html prototype and design.md).
+$color-text: #242e30;
+$color-brand: #ff8000;
+$color-action: #ff5c00;
+$color-action-hover: #e65300;
+$color-surface: #f4f3f1;
+$color-border: #7a8284; // darker than the prototype's #8c9395 to keep 3:1 on white
+$color-divider: #e5e5e5;
+$color-placeholder: #6b7274;
+$color-error: #c4290c;
+$color-footer: #242424;
+$color-focus: $color-text; // 2.4.7 / 2.4.11: >=3:1 on white, #f4f3f1 and #ff5c00
+
+$radius-field: 12px;
+$radius-pill: 24px;
+
+$breakpoint-md: 48em;
+
+$focus-ring-width: 2px;
+$focus-ring-offset: 2px;

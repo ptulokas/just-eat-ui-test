@@ -1,0 +1,67 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+
+  @include from-md {
+    position: relative;
+    flex-direction: row;
+    background: $color-surface;
+
+    // Orange shape behind everything. Measured from the design: the diagonal
+    // runs from ~62% of the width at the top to ~52% at the bottom, so it never
+    // reaches the form column (which ends at 50%).
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: $color-brand;
+      clip-path: polygon(62% 0, 100% 0, 100% 100%, 52% 100%);
+    }
+  }
+}
+
+.content {
+  padding: 1.25rem 1.5rem 2rem;
+
+  @include from-md {
+    position: relative;
+    flex: 0 0 50%;
+    display: flex;
+    justify-content: center;
+    padding: 4rem 2rem 2rem;
+  }
+}
+
+.inner {
+  width: 100%;
+
+  @include from-md {
+    max-width: 27rem;
+  }
+}
+
+.title {
+  margin: 0 0 0.5rem;
+  font-size: 1.5rem;
+  font-weight: 800;
+  text-align: center;
+
+  @include from-md {
+    margin-bottom: 1.5rem;
+    text-align: left;
+  }
+}
+
+.lead {
+  margin: 0 0 1rem;
+  text-align: center;
+
+  @include from-md {
+    margin-bottom: 1.5rem;
+    text-align: left;
+  }
+}

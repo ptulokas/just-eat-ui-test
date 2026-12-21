@@ -1,0 +1,35 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+// Mobile illustration, hidden from 768px.
+.illustration {
+  display: block;
+  margin: 0 auto 0.5rem;
+  width: 121px;
+  height: auto;
+
+  @include from-md {
+    display: none;
+  }
+}
+
+// Right half of the page, shown from 768px. The orange shape is drawn by
+// .main::before, so the image is free to cross the diagonal.
+.panel {
+  display: none;
+
+  @include from-md {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 50%;
+    min-width: 0;
+  }
+}
+
+// ~44% of the page width, centred vertically, slightly left of the diagonal.
+.food {
+  width: 87%;
+  height: auto;
+}

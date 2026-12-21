@@ -1,0 +1,133 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.form {
+  width: 100%;
+  max-width: 28rem;
+  margin: 0 auto;
+
+  @include from-md {
+    max-width: none;
+  }
+}
+
+.field {
+  margin-bottom: 1rem;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  // Keeps the focus ring (2px offset + 2px width) clear of the label text.
+  margin-bottom: 0.375rem;
+  font-size: 0.875rem;
+}
+
+.label {
+  font-weight: 700;
+}
+
+.counter {
+  font-size: 0.8125rem;
+}
+
+.control {
+  position: relative;
+}
+
+.input {
+  width: 100%;
+  height: 48px;
+  padding: 0 1rem;
+  font: inherit;
+  color: inherit;
+  background: #fff;
+  border: 1px solid $color-border;
+  border-radius: $radius-field;
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &::placeholder {
+    color: $color-placeholder;
+    opacity: 1;
+  }
+
+  &[aria-invalid='true'] {
+    border-color: $color-error;
+    box-shadow: 0 0 0 1px $color-error;
+
+    // Focused: drop the extra red halo so only the border and one ring show.
+    &:focus-visible {
+      box-shadow: none;
+    }
+  }
+}
+
+.inputWithAction {
+  padding-right: 3rem;
+}
+
+.toggle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: $radius-field;
+  cursor: pointer;
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &[aria-pressed='true'] svg {
+    opacity: 0.55;
+  }
+}
+
+.error {
+  margin: 0.25rem 0 0;
+  font-size: 0.8125rem;
+  color: $color-error;
+}
+
+.formMessage {
+  margin: 0 0 1rem;
+  font-size: 0.875rem;
+
+  &:empty {
+    display: none;
+  }
+}
+
+.formError {
+  color: $color-error;
+}
+
+.formSuccess {
+  font-weight: 700;
+}
+
+.legal {
+  margin: 1.5rem 0 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid $color-divider;
+  font-size: 0.75rem;
+  line-height: 1.35;
+  text-align: center;
+
+  @include from-md {
+    margin-top: 1.25rem;
+    padding-top: 0;
+    border-top: 0;
+    text-align: left;
+  }
+}

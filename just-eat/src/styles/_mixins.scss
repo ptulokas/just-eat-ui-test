@@ -1,0 +1,12 @@
+@use 'variables' as *;
+
+@mixin from-md {
+  @media (min-width: $breakpoint-md) {
+    @content;
+  }
+}
+
+@mixin focus-ring($color: $color-focus) {
+  outline: $focus-ring-width solid $color;
+  outline-offset: $focus-ring-offset;
+}
