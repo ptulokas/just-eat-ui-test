@@ -12,7 +12,15 @@ export function HeroIllustration() {
 export function HeroPanel() {
   return (
     <div className={styles.panel}>
-      <Image src={foodImage} alt="" sizes="(min-width: 48em) 44vw, 0px" className={styles.food} />
+      {/* LCP image on desktop: load eagerly and prioritise the request. */}
+      <Image
+        src={foodImage}
+        alt=""
+        sizes="(min-width: 48em) 44vw, 0px"
+        loading="eager"
+        fetchPriority="high"
+        className={styles.food}
+      />
     </div>
   );
 }
