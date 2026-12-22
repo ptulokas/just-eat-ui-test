@@ -20,6 +20,8 @@ inclusion: always
 
 ## Frontend & Styling
 - **Components:** React 19+. Default to React Server Components (RSC). Only add `'use client'` at the lowest possible leaf component when interactivity or browser hooks (`useState`, `useEffect`) are strictly required.
+- **Mobile-First & Responsive Scalability:** Author all base styles for small mobile viewports first (`320px+`), scaling progressively upward using `min-width` breakpoints (`@include respond-to(...)`) rather than `max-width` overrides. Design layouts to adapt seamlessly across mobile, tablet, desktop, and ultra-wide screens without horizontal overflow.
+- **Fluid Sizing & Units:** Use relative units (`rem`, `em`, `%`, `dvh`/`svh`) and CSS `clamp()` for typography, spacing, and container widths so interfaces scale smoothly across screen densities and respect user browser font-size preferences (never hardcode `px` for font sizes).
 - **CSS Preprocessor:** **Sass** (`sass`) using `@use` and `@forward` module syntax (never use deprecated `@import`).
 - **No 3rd-Party CSS Libraries:** Do **not** use Tailwind CSS, utility frameworks, or external component libraries. Write all styling natively inside the application using scoped **Sass Modules** (`*.module.scss`) paired with reusable design tokens/partials (`src/styles/_variables.scss`, `src/styles/_mixins.scss`).
 - **Icons & UI:** Build custom reusable UI primitives and inline SVG components natively in `src/components/ui/`.
